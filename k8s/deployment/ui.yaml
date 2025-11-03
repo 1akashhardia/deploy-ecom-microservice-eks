@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecom-app
+  labels:
+    app: ecom-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ecom-app
+  template:
+    metadata:
+      labels:
+        app: ecom-app
+    spec:
+      containers:
+      - name: ecom-app
+        image: jeremycookdev/store2018:latest
+        ports:
+        - containerPort: 80
+        env:
+          - name: ACCOUNT_SERVICE_API_BASE
+            value: http://accountservice/api
+          - name: INVENTORY_SERVICE_API_BASE
+            value: http://inventoryservice/api
+          - name: SHOPPING_SERVICE_API_BASE
+            value: http://shoppingservice/api
